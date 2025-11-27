@@ -1,0 +1,35 @@
+C:\Users\Nigel Paul Matunan\source\repos\REM_System\bin\Debug\REM_System.exe.config
+C:\Users\Nigel Paul Matunan\source\repos\REM_System\bin\Debug\REM_System.exe
+C:\Users\Nigel Paul Matunan\source\repos\REM_System\bin\Debug\REM_System.pdb
+C:\Users\Nigel Paul Matunan\source\repos\REM_System\obj\Debug\REM_System.csproj.AssemblyReference.cache
+C:\Users\Nigel Paul Matunan\source\repos\REM_System\obj\Debug\REM_System.Properties.Resources.resources
+C:\Users\Nigel Paul Matunan\source\repos\REM_System\obj\Debug\REM_System.csproj.GenerateResource.cache
+C:\Users\Nigel Paul Matunan\source\repos\REM_System\obj\Debug\REM_System.csproj.CoreCompileInputs.cache
+C:\Users\Nigel Paul Matunan\source\repos\REM_System\obj\Debug\REM_System.exe
+C:\Users\Nigel Paul Matunan\source\repos\REM_System\obj\Debug\REM_System.pdb
+C:\Users\Nigel Paul Matunan\source\repos\REM_System\obj\Debug\REM_System.Forms.LoginForm.resources
+C:\Users\Nigel Paul Matunan\source\repos\REM_System\obj\Debug\REM_System.Forms.BuyerDashboardForm.resources
+C:\Users\Nigel Paul Matunan\source\repos\REM_System\obj\Debug\REM_System.Forms.AddPropertyForm.resources
+C:\Users\Nigel Paul Matunan\source\repos\REM_System\obj\Debug\REM_System.Forms.AdminDashboardForm.resources
+C:\Users\Nigel Paul Matunan\source\repos\REM_System\obj\Debug\REM_System.Forms.RegisterForm.resources
+C:\Users\Nigel Paul Matunan\source\repos\REM_System\obj\Debug\REM_System.Forms.SellerDashboardForm.resources
+C:\Users\Nigel Paul Matunan\source\repos\REM_System\obj\Debug\REM_System.Forms.UserForm.resources
+C:\Users\Nigel Paul Matunan\source\repos\REM_System\obj\Debug\REM_System.exe.config
+C:\Users\Nigel Paul Matunan\source\repos\REM_System\obj\Debug\REM_System.Forms.InquireForm.resources
+C:\Users\shana\OneDrive\Desktop\case study\REM-FINAL-main\REM-FINAL-main\REM_System\bin\Debug\REM_System.exe.config
+C:\Users\shana\OneDrive\Desktop\case study\REM-FINAL-main\REM-FINAL-main\REM_System\bin\Debug\REM_System.exe
+C:\Users\shana\OneDrive\Desktop\case study\REM-FINAL-main\REM-FINAL-main\REM_System\bin\Debug\REM_System.pdb
+C:\Users\shana\OneDrive\Desktop\case study\REM-FINAL-main\REM-FINAL-main\REM_System\obj\Debug\REM_System.csproj.AssemblyReference.cache
+C:\Users\shana\OneDrive\Desktop\case study\REM-FINAL-main\REM-FINAL-main\REM_System\obj\Debug\REM_System.Forms.AddPropertyForm.resources
+C:\Users\shana\OneDrive\Desktop\case study\REM-FINAL-main\REM-FINAL-main\REM_System\obj\Debug\REM_System.Forms.AdminDashboardForm.resources
+C:\Users\shana\OneDrive\Desktop\case study\REM-FINAL-main\REM-FINAL-main\REM_System\obj\Debug\REM_System.Forms.BuyerDashboardForm.resources
+C:\Users\shana\OneDrive\Desktop\case study\REM-FINAL-main\REM-FINAL-main\REM_System\obj\Debug\REM_System.Forms.InquireForm.resources
+C:\Users\shana\OneDrive\Desktop\case study\REM-FINAL-main\REM-FINAL-main\REM_System\obj\Debug\REM_System.Forms.LoginForm.resources
+C:\Users\shana\OneDrive\Desktop\case study\REM-FINAL-main\REM-FINAL-main\REM_System\obj\Debug\REM_System.Forms.RegisterForm.resources
+C:\Users\shana\OneDrive\Desktop\case study\REM-FINAL-main\REM-FINAL-main\REM_System\obj\Debug\REM_System.Forms.SellerDashboardForm.resources
+C:\Users\shana\OneDrive\Desktop\case study\REM-FINAL-main\REM-FINAL-main\REM_System\obj\Debug\REM_System.Forms.UserForm.resources
+C:\Users\shana\OneDrive\Desktop\case study\REM-FINAL-main\REM-FINAL-main\REM_System\obj\Debug\REM_System.Properties.Resources.resources
+C:\Users\shana\OneDrive\Desktop\case study\REM-FINAL-main\REM-FINAL-main\REM_System\obj\Debug\REM_System.csproj.GenerateResource.cache
+C:\Users\shana\OneDrive\Desktop\case study\REM-FINAL-main\REM-FINAL-main\REM_System\obj\Debug\REM_System.csproj.CoreCompileInputs.cache
+C:\Users\shana\OneDrive\Desktop\case study\REM-FINAL-main\REM-FINAL-main\REM_System\obj\Debug\REM_System.exe
+C:\Users\shana\OneDrive\Desktop\case study\REM-FINAL-main\REM-FINAL-main\REM_System\obj\Debug\REM_System.pdb
