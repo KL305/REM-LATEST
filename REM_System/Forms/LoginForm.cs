@@ -110,7 +110,7 @@ namespace REM_System.Forms
         private void LoginForm_Load(object sender, EventArgs e)
         {
             txtPassword.UseSystemPasswordChar = true; // Hide password by default
-            picTogglePassword.Image = Properties.Resources.show;
+            picTogglePassword.Image = Properties.Resources.hide;
 
         }
         private bool isPasswordVisible = false;
@@ -123,13 +123,13 @@ namespace REM_System.Forms
             {
                 // Show password
                 txtPassword.UseSystemPasswordChar = false;
-                picTogglePassword.Image = Properties.Resources.hide;
+                picTogglePassword.Image = Properties.Resources.show;
             }
             else
             {
                 // Hide password
                 txtPassword.UseSystemPasswordChar = true;
-                picTogglePassword.Image = Properties.Resources.show;
+                picTogglePassword.Image = Properties.Resources.hide;
             }
         }
     }

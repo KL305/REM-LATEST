@@ -34,61 +34,78 @@ namespace REM_System.Forms
         private Label lblStatusLabel;
         private ComboBox cmbSeller;
 
-        private readonly int _sellerId;
         private readonly bool _isAdminMode;
-        private Property _propertyToEdit;
+        private readonly int _currentSellerId;
+        private Property _editingProperty;
         private string _imagePath;
+        private readonly bool _isEditMode;
 
         public bool PropertyAdded { get; private set; } = false;
 
-        public AddPropertyForm(int sellerId, Property propertyToEdit = null)
+        public AddPropertyForm(int sellerId, Property property = null, bool isAdminMode = false)
         {
-            _sellerId = sellerId;
-            _propertyToEdit = propertyToEdit;
-
             InitializeComponent();
-
-            // Configure form based on mode
-            Text = _propertyToEdit == null ? "Add Property" : "Edit Property";
-            lblTitle.Text = _propertyToEdit == null ? "Add New Property" : "Edit Property";
-            btnSave.Text = _propertyToEdit == null ? "Add Property" : "Update Property";
-
-            // Show/hide seller combobox based on admin mode
-            /*if (lblTitle.Text.Equals("Add New Property"))
-            {
-                if (_isAdminMode)
-                {
-                    cmbStatus.Items.AddRange(new string[] { "Available" });
-                    lblSeller.Visible = true;
-                    cmbSeller.Visible = true;
-                    cmbSeller.Items.Add("ww");
-                    LoadSellers();
-                }
-            }*/
+            _isAdminMode = isAdminMode;
+            _currentSellerId = sellerId;
+            _editingProperty = property;
 
             if (_isAdminMode)
             {
-                cmbStatus.Items.AddRange(new string[] { "Available" });
-                lblSeller.Visible = true;
+                // Admin: show and populate seller ComboBox
                 cmbSeller.Visible = true;
-                LoadSellers();
+                cmbSeller.Enabled = true;
+                var sellers = new UserRepository().GetAllUsers().Where(u => u.UserRole == "Seller").ToList();
+                cmbSeller.DataSource = sellers;
+                cmbSeller.DisplayMember = "Username";
+                cmbSeller.ValueMember = "UserId";
+                if (property != null)
+                    cmbSeller.SelectedValue = property.SellerId;
             }
-
             else
             {
-                lblSeller.Visible = false;
+                // Seller: hide ComboBox, always use their own ID
                 cmbSeller.Visible = false;
-                cmbSeller.SelectedItem = _sellerId;
-                LoadSellers();
-                cmbStatus.Items.AddRange(new string[] { "Available", "Under Contract", "Sold" });
+                cmbSeller.Enabled = false;
             }
 
-            if (propertyToEdit != null)
+            // If editing, load property data into fields
+            if (_editingProperty != null)
             {
-                LoadPropertyData(propertyToEdit);
+                lblTitle.Text = "Edit Property";
+                btnSave.Text = "Update Property";
+                txtTitle.Text = _editingProperty.Title;
+                txtDescription.Text = _editingProperty.Description;
+                cmbPropertyType.Text = _editingProperty.PropertyType;
+                txtAddress.Text = _editingProperty.Address;
+                numPrice.Value = _editingProperty.Price;
+                numBedrooms.Value = _editingProperty.Bedrooms ?? 0;
+                numBathrooms.Value = _editingProperty.Bathrooms ?? 0;
+                numArea.Value = _editingProperty.Area ?? 0;
+                cmbStatus.Text = _editingProperty.Status;
+                // Set seller selection if admin
+                if (_isAdminMode)
+                    cmbSeller.SelectedValue = _editingProperty.SellerId;
+
+                // Status options for editing
+                cmbStatus.Items.Clear();
+                cmbStatus.Items.AddRange(new[] { "Available", "Sold", "Pending" });
+                cmbStatus.Enabled = true;
+                if (property != null && !string.IsNullOrEmpty(property.Status))
+                    cmbStatus.SelectedItem = property.Status;
+                else
+                    cmbStatus.SelectedItem = "Available";
+            }
+            else
+            {
+                lblTitle.Text = "Add New Property";
+                btnSave.Text = "Add Property";
+                // Default status for new property
+                cmbStatus.Items.Clear();
+                cmbStatus.Items.Add("Available");
+                cmbStatus.SelectedItem = "Available";
+                cmbStatus.Enabled = false;
             }
         }
-
         private void LoadSellers()
         {
             try
@@ -180,28 +197,20 @@ namespace REM_System.Forms
                 return;
             }
 
-            int selectedSellerId = _sellerId;
-            if (_isAdminMode)
-            {
-                if (cmbSeller.SelectedItem == null)
-                {
-                    lblStatus.Text = "Please select a seller.";
-                    return;
-                }
-                dynamic selectedSeller = cmbSeller.SelectedItem;
-                selectedSellerId = selectedSeller.SellerId;
-            }
+            int sellerId = _isAdminMode
+                ? (int)cmbSeller.SelectedValue
+                : _currentSellerId;
 
             try
             {
                 var repo = new PropertyRepository();
                 Property property;
 
-                if (_propertyToEdit != null)
+                if (_editingProperty != null)
                 {
                     // UPDATE
-                    property = _propertyToEdit;
-                    property.SellerId = selectedSellerId;
+                    property = _editingProperty;
+                    property.SellerId = sellerId;
                     property.Title = title;
                     property.Description = txtDescription.Text.Trim();
                     property.PropertyType = propertyType;
@@ -238,7 +247,7 @@ namespace REM_System.Forms
                     // CREATE
                     property = new Property
                     {
-                        SellerId = selectedSellerId,
+                        SellerId = sellerId,
                         Title = title,
                         Description = txtDescription.Text.Trim(),
                         PropertyType = propertyType,
@@ -306,6 +315,44 @@ namespace REM_System.Forms
 
                     pictureBoxImage.ImageLocation = destPath;
                 }
+            }
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            int sellerId = _isAdminMode
+                ? (int)cmbSeller.SelectedValue
+                : _currentSellerId;
+
+            var property = new Property
+            {
+                PropertyId = _editingProperty?.PropertyId ?? 0, // Use existing ID if editing
+                SellerId = sellerId,
+                Title = txtTitle.Text.Trim(),
+                Description = txtDescription.Text.Trim(),
+                PropertyType = cmbPropertyType.Text.Trim(),
+                Address = txtAddress.Text.Trim(),
+                Price = decimal.TryParse(numPrice.Text, out var price) ? price : 0,
+                Bedrooms = int.TryParse(numBedrooms.Text, out var bedrooms) ? bedrooms : (int?)null,
+                Bathrooms = int.TryParse(numBathrooms.Text, out var bathrooms) ? bathrooms : (int?)null,
+                Area = decimal.TryParse(numArea.Text, out var area) ? area : (decimal?)null,
+                Status = cmbStatus.SelectedItem?.ToString() ?? "Available",
+            };
+
+            var repo = new PropertyRepository();
+            bool success;
+            if (_editingProperty != null)
+                success = repo.UpdatePropertyAdmin(property); // Update existing property
+            else
+                success = repo.CreateProperty(property) > 0;  // Add new property
+
+            if (success)
+            {
+                DialogResult = DialogResult.OK;
+            }
+            else
+            {
+                MessageBox.Show("Failed to save property.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }

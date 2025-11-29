@@ -36,27 +36,11 @@ namespace REM_System.Forms
             lblWelcome.Text = $"Welcome, {_username}!";
             btnRefresh.Click += (s, e) => LoadProperties();
             btnLogout.Click += (s, e) => DialogResult = DialogResult.OK;
+            /*btnSearchProperties.Click += (s, e) => LoadProperties();*/
             /*btnEditProfile.Click += (s, e) => OnEditProfileClick();*/
             LoadProperties();
         }
         
-        /*private void OnEditProfileClick()
-        {
-            using (var form = new EditProfileForm(_sellerId))
-            {
-                if (form.ShowDialog(this) == DialogResult.OK && form.ProfileUpdated)
-                {
-                    // If username was changed, update the welcome label
-                    if (!string.IsNullOrEmpty(form.UpdatedUsername))
-                    {
-                        lblWelcome.Text = $"Welcome, {form.UpdatedUsername}!";
-                        Text = $"Seller Dashboard - {form.UpdatedUsername}";
-                    }
-                    MessageBox.Show("Profile updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-            }*//*
-        }*/
-
         private void btnRefresh_Click(object sender, EventArgs e)
         {
             LoadProperties();
@@ -126,6 +110,22 @@ namespace REM_System.Forms
                     lblStatus.Text = "No properties found. Click 'Add Property' to create your first listing.";
                     lblStatus.ForeColor = Color.Blue;
                 }
+
+                /*var allProperties = _propertyRepo.GetAllPropertiesWithSeller();
+                if (txtSearchProperties != null && !string.IsNullOrWhiteSpace(txtSearchProperties.Text))
+                {
+                    var searchTerm = txtSearchProperties.Text.Trim().ToLower();
+                    allProperties = allProperties.Where(p =>
+                        (p.Title ?? string.Empty).ToLower().Contains(searchTerm) ||
+                        (p.Description ?? string.Empty).ToLower().Contains(searchTerm) ||
+                        (p.Address ?? string.Empty).ToLower().Contains(searchTerm) ||
+                        (p.PropertyType ?? string.Empty).ToLower().Contains(searchTerm) ||
+                        (p.Price.ToString().Contains(searchTerm)) ||
+                        (p.Bedrooms?.ToString() ?? string.Empty).Contains(searchTerm) ||
+                        (p.Bathrooms?.ToString() ?? string.Empty).Contains(searchTerm) ||
+                        (p.Area?.ToString() ?? string.Empty).Contains(searchTerm)
+                    ).ToList();
+                }*/
             }
             catch (System.Data.SqlClient.SqlException sqlEx)
             {

@@ -41,7 +41,6 @@ namespace REM_System.Forms
 
             dgvProperties.CellClick += dgvProperties_CellClick;
 
-
             dgvUsers.CellContentClick += (s, e) =>
             {
                 if (e.ColumnIndex == dgvUsers.Columns["colSelect"].Index && e.RowIndex >= 0)
@@ -53,9 +52,6 @@ namespace REM_System.Forms
                 }
             };
 
-
-
-
             Text = $"Admin Dashboard - {_username}";
             lblWelcome.Text = $"Welcome, {_username}! System Administration";
             btnLogout.Click += (s, e) => DialogResult = DialogResult.OK;
@@ -63,6 +59,8 @@ namespace REM_System.Forms
             btnRefreshProperties.Click += (s, e) => LoadProperties();
             btnDelete.Click += OnResetUsersClick;
             btnDeleteAllProperties.Click += OnResetPropertiesClick;
+            btnSearchProperties.Click += (s, e) => LoadProperties();
+            /*btnSearchUsers.Click += (s, e) => LoadProperties();*/
 
             this.Load += (s, e) =>
             {
@@ -145,6 +143,17 @@ namespace REM_System.Forms
                 lblUsersStatus.ForeColor = Color.Green;
 
                 ConfigureUserColumns();
+
+                /*var usersSearch = _userRepo.GetAllUsers();
+                if (txtSearchUsers != null && !string.IsNullOrWhiteSpace(txtSearchUsers.Text))
+                {
+                    var userSearchTerm = txtSearchUsers.Text.Trim().ToLower();
+                    usersSearch = users.Where(u =>
+                        (u.Username ?? string.Empty).ToLower().Contains(userSearchTerm) ||
+                        (u.Email ?? string.Empty).ToLower().Contains(userSearchTerm) ||
+                        (u.UserRole ?? string.Empty).ToLower().Contains(userSearchTerm)
+                    ).ToList();
+                }*/
             }
             catch (Exception ex)
             {
@@ -200,7 +209,26 @@ namespace REM_System.Forms
                     return;
                 }
 
+
+
+                // Search all properties with seller names
                 var properties = _propertyRepo.GetAllPropertiesWithSeller();
+
+                if (txtSearchProperties != null && !string.IsNullOrWhiteSpace(txtSearchProperties.Text))
+                {
+                    var propertiesSearchTerm = txtSearchProperties.Text.Trim().ToLower();
+                    properties = properties.Where(p =>
+                        (p.Title ?? string.Empty).ToLower().Contains(propertiesSearchTerm) ||
+                        (p.Description ?? string.Empty).ToLower().Contains(propertiesSearchTerm) ||
+                        (p.Address ?? string.Empty).ToLower().Contains(propertiesSearchTerm) ||
+                        (p.PropertyType ?? string.Empty).ToLower().Contains(propertiesSearchTerm) ||
+                        (p.SellerName ?? string.Empty).ToLower().Contains(propertiesSearchTerm) ||
+                        (p.Price.ToString().Contains(propertiesSearchTerm)) ||
+                        (p.Bedrooms?.ToString() ?? string.Empty).Contains(propertiesSearchTerm) ||
+                        (p.Bathrooms?.ToString() ?? string.Empty).Contains(propertiesSearchTerm) ||
+                        (p.Area?.ToString() ?? string.Empty).Contains(propertiesSearchTerm)
+                    ).ToList();
+                }
 
                 if (properties == null)
                 {
@@ -753,6 +781,7 @@ namespace REM_System.Forms
                 return;
             }
 
+            // Get the full property object from the repository
             var property = _propertyRepo.GetPropertyById(propertyViewModel.PropertyId);
             if (property == null)
             {
@@ -760,9 +789,10 @@ namespace REM_System.Forms
                 return;
             }
 
+            // Pass the property to AddPropertyForm for editing, isAdminMode = true
             using (var form = new AddPropertyForm(property.SellerId, property, true))
             {
-                if (form.ShowDialog(this) == DialogResult.OK && form.PropertyAdded)
+                if (form.ShowDialog(this) == DialogResult.OK)
                 {
                     LoadProperties();
                     lblPropertiesStatus.Text = "Property updated successfully!";
@@ -921,6 +951,11 @@ namespace REM_System.Forms
                 string imagePath = row.Cells["ImagePath"].Value as string;
                 ShowFullImage(imagePath);
             }
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
